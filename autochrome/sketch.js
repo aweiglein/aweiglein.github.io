@@ -48,6 +48,7 @@ function setup() {
     textFont("Georgia");
     noStroke();
     frameRate(60);
+    pixelDensity(1);
 
     christinaCU.resize(0, 540);
     christinaCUBW.resize(0, 540);
