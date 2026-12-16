@@ -1,0 +1,190 @@
+body {
+  background-color: #f7f4ee;
+  color: #2f2f2f;
+  font-family: Georgia;
+ 
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 120px 40px;
+  
+  line-height: 1.8;
+  text-align: center;
+    
+}
+
+#bg {
+position: fixed;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+z-index: -1;
+pointer-events: none;
+
+}
+
+h1{
+  font-family: "Georgia";
+  font-size: 2.2rem;
+    font-weight: 400;
+  margin: 55px 0;
+}
+
+p{
+  font-size: 2rem;
+  font-weight: normal;
+  margin-bottom: 55px;
+  max-width: 800px
+}
+
+a {
+  color: #2f2f2f;
+  text-decoration: none;
+  font-size: 1.1rem;
+  max-width: 800px
+}
+
+a:hover {
+  text-decoration: underline;
+}
+.fade {
+  opacity: 0;
+  transform: translateY(8px);
+  animation:
+    fadeUp 1.2s ease var(--in) forwards,
+    dim 2s ease var(--out) forwards;
+}
+
+.fade.last {
+  animation: fadeUp 1.2s ease var(--in) forwards;
+}
+
+a.fade {
+  display: inline-block; /* lets the upward slide work on a link */
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dim {
+  from { opacity: 1; }
+  to   { opacity: 0.35; }
+}
+  
+  .clickMemory .fade {
+    animation: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  
+  .clickMemory .fade.visible {
+    opacity:1;
+    transform: translateY(0);
+  }
+
+.clickMemory .fade.dimmed {
+  opacity: 0.35;
+  transform: translateY(0);
+}
+  
+
+.clickMemory a.fade {
+  opacity: 1;
+  transform: translateY(0);
+  animation: none;
+  pointer-events: auto;
+}
+
+#readAgain {
+  display: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+#readAgain.visible {
+  opacity: 1
+}
+
+.nextImage {
+  width: 55px;
+  height: auto;
+  cursor: pointer;
+  transition: filter 1.2s ease, transform 0.4s ease;
+}
+
+.nextImage:hover {
+  transform: scale(1.1);
+  filter: grayscale(100%);
+}
+
+.nextImage:active {
+  filter: grayscale(100%);
+}
+
+@keyframes perfumeBreathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.nextImage {
+  animation: perfumeBreathe 3s ease-in-out infinite;
+}
+.nextImage.clicked {
+  animation: none;
+}
+
+.finalPhotoPage {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.finalPhoto {
+  max-width: 80%;
+  max-height: 75vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  animation: photoAppear 3s ease forwards;
+}
+
+@keyframes photoAppear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+.finalPhotoPage {
+  flex-direction: column;
+  gap: 35px;
+}
+
+.readAgainLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  
+  opacity: 0;
+  animation: photoAppear 3s ease forwards;
+  animation-delay: 2.5s
+}
+
+.readAgainLink span {
+  font-family: Georgia;
+  font-size: 1rem;
+}
