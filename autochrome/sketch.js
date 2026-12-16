@@ -143,7 +143,7 @@ text("how strangely familiar these photos feel.", 600, 280);
 
   if (currentScreen == 0) {
     
-    introOpacity  = lerp(introOpacity, 255, 0.015);
+    introOpacity  = lerp(introOpacity, 255, 0.035);
 
     tint(255, introOpacity);
     image(christinaCUBW, imgX, imgY);
